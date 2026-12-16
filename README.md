@@ -160,7 +160,7 @@ The comparison finds the longest matching runs, so a swap appears as one word ad
 
 ## Related repositories
 
-This skill is also part of the [check-ai-writing](https://github.com/jenny-gecglr/check-ai-writing) collection. It works on its own; the collection is not needed.
+This skill is also part of the [check-ai-writing-kit](https://github.com/jenny-gecglr/check-ai-writing-kit) kit. It works on its own; the kit is not needed.
 
 ## License
 
