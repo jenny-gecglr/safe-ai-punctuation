@@ -1,6 +1,6 @@
 # safe-ai-punctuation
 
-![safe-ai-punctuation](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="safe-ai-punctuation" width="770">
 
 **Let a language model punctuate your transcript, then prove with code that it did not change a single word.**
 
@@ -8,7 +8,7 @@
 
 **Language:** English only. With Turkish text it raises false alarms when the raw and the punctuated text differ in case or apostrophes: a capital `İ` is lowered to two characters, so `İstanbul` is reported as changed, and a suffix apostrophe such as `Ankara'ya` counts as a changed word unless you pass `--ignore-apostrophes`. Its sentence and syllable counts also assume English.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
+Give it the raw transcript and the copy a model punctuated. It compares the two word sequences and lists the words that were added, removed or changed, each with the words around it.
 
 ## See it in ten seconds
 
@@ -29,46 +29,28 @@ FAIL: 4 difference(s). Do not use this punctuated file.
 
 The example talk was written for this demo, and the edits were planted by hand.
 
-## Why this exists
+**Needs:** Python 3. Any language model to add the punctuation; the guard itself does not call one.
 
-Automatic transcripts often come without punctuation, so you cannot measure sentence length on them. A language model can add the punctuation. It can also drop a filler, smooth a contraction or swap a word for a nicer one, and the result looks clean, so nobody notices. Every number you take from that file then describes the model's text, not the speaker's. Comparing the word sequences is exact and cheap, so there is no reason to take the model's word for it.
+![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
 
-## How it works
+## Try it
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","edgeLabelBackground":"#1F3026","tertiaryTextColor":"#C7B3A3"}}}%%
-flowchart TD
-    A["Raw transcript"]:::cBase --> S["punct_guard.py split"]:::cTool
-    S --> G{"May this text go to a model?"}:::cGate
-    G -->|"yes"| M["Model adds punctuation only"]:::cBase
-    M --> V["punct_guard.py verify"]:::cTool
-    A --> V
-    V -->|"words differ or a stretch is unpunctuated"| F["Differences listed with context"]:::cOut
-    F --> M
-    V -->|"OK"| R["punct_guard.py measure"]:::cTool
-    R --> N["Sentence and reading numbers"]:::cOut
-    classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
-    classDef cGate fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
-    classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
-    classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
-```
-
-**What counts as the same word.** Capital letters, punctuation, quote marks, curly apostrophes, hyphens between words and thousands separators (`10,000` and `10000`) are ignored. Numbers keep a leading sign or `$ € £ ¥` mark, their decimal separator, and a percent or currency sign written against them. Everything else must match in the same order. Adding an apostrophe (`dont` to `don't`) is reported unless you pass `--ignore-apostrophes`.
-
-**The second check.** A model that gets tired halfway can return the rest untouched. The words would still match, so `verify` also fails when any stretch longer than 60 words has no sentence-ending mark.
-
-## Quick start
-
-```
+```bash
 git clone https://github.com/jenny-gecglr/safe-ai-punctuation
 cd safe-ai-punctuation
-python scripts/selftest.py
-python scripts/punct_guard.py verify examples/talk_raw.txt examples/talk_punctuated_bad.txt
 python scripts/punct_guard.py verify examples/talk_raw.txt examples/talk_punctuated_good.txt
-python scripts/punct_guard.py measure examples/talk_punctuated_good.txt
 ```
 
-The last command prints:
+```
+raw words: 161   punctuated words: 161   longest sentence: 19 words
+OK: the word sequence is identical.
+```
+
+Swap in `examples/talk_punctuated_bad.txt` to get the FAIL shown above. After an OK, measure the punctuated copy:
+
+```bash
+python scripts/punct_guard.py measure examples/talk_punctuated_good.txt
+```
 
 ```
 measure                         talk_punctuated_good.txt
@@ -108,6 +90,34 @@ git clone https://github.com/jenny-gecglr/safe-ai-punctuation ~/.claude/skills/s
 ```
 
 Then ask Claude Code to punctuate a transcript. `SKILL.md` makes it ask before text leaves your machine for another model, verify the result, and measure only after an OK.
+
+## Why this exists
+
+Automatic transcripts often come without punctuation, so you cannot measure sentence length on them. A language model can add the punctuation. It can also drop a filler, smooth a contraction or swap a word for a nicer one, and the result looks clean, so nobody notices. Every number you take from that file then describes the model's text, not the speaker's. Comparing the word sequences is exact and cheap, so there is no reason to take the model's word for it.
+
+## How it works
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","edgeLabelBackground":"#1F3026","tertiaryTextColor":"#C7B3A3"}}}%%
+flowchart TD
+    A["Raw transcript"]:::cBase --> S["punct_guard.py split"]:::cTool
+    S --> G{"May this text go to a model?"}:::cGate
+    G -->|"yes"| M["Model adds punctuation only"]:::cBase
+    M --> V["punct_guard.py verify"]:::cTool
+    A --> V
+    V -->|"words differ or a stretch is unpunctuated"| F["Differences listed with context"]:::cOut
+    F --> M
+    V -->|"OK"| R["punct_guard.py measure"]:::cTool
+    R --> N["Sentence and reading numbers"]:::cOut
+    classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
+    classDef cGate fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
+    classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
+    classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
+```
+
+**What counts as the same word.** Capital letters, punctuation, quote marks, curly apostrophes, hyphens between words and thousands separators (`10,000` and `10000`) are ignored. Numbers keep a leading sign or `$ € £ ¥` mark, their decimal separator, and a percent or currency sign written against them. Everything else must match in the same order. Adding an apostrophe (`dont` to `don't`) is reported unless you pass `--ignore-apostrophes`.
+
+**The second check.** A model that gets tired halfway can return the rest untouched. The words would still match, so `verify` also fails when any stretch longer than 60 words has no sentence-ending mark.
 
 ## What makes it different
 
