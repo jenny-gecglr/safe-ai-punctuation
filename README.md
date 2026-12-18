@@ -31,7 +31,7 @@ The example talk was written for this demo, and the edits were planted by hand.
 
 **Needs:** Python 3. Any language model to add the punctuation; the guard itself does not call one.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue) ![Self-test](https://github.com/jenny-gecglr/safe-ai-punctuation/actions/workflows/selftest.yml/badge.svg)
 
 ## Try it
 
