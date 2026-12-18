@@ -4,6 +4,8 @@
 
 **Let a language model punctuate your transcript, then prove with code that it did not change a single word.**
 
+*Python CLI and Claude Code skill*
+
 **Language:** English only. With Turkish text it raises false alarms when the raw and the punctuated text differ in case or apostrophes: a capital `İ` is lowered to two characters, so `İstanbul` is reported as changed, and a suffix apostrophe such as `Ankara'ya` counts as a changed word unless you pass `--ignore-apostrophes`. Its sentence and syllable counts also assume English.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
