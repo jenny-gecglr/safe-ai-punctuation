@@ -7,6 +7,8 @@ description: Use when an unpunctuated transcript has to be punctuated by a langu
 
 The principle: the model that punctuates a text is never the one that says the text is unchanged. Code compares the two word sequences.
 
+Language: English only (Turkish text gives false alarms, see the README).
+
 ## Setup check (first run)
 
 | Tool | Check command | If missing |
